@@ -1,0 +1,229 @@
+/* ─── Sketch Mode — Twitter/X hand-drawn style ──────────────────────────── */
+/* Scoped to html.sketch-mode so nothing applies when toggled off            */
+
+/* ── Kill dark mode at the root ─────────────────────────────────────────── */
+/* Twitter sets color-scheme:dark + backgrounds on <html>; we override here  */
+html.sketch-mode {
+  color-scheme: light !important;
+  background-color: #f2ede3 !important;
+}
+
+html.sketch-mode body {
+  background-color: #f2ede3 !important;
+}
+
+/* ── Font ────────────────────────────────────────────────────────────────── */
+html.sketch-mode,
+html.sketch-mode * {
+  font-family: 'Caveat', 'Comic Sans MS', cursive !important;
+  letter-spacing: 0.4px;
+}
+
+/* ── Page chrome / columns ───────────────────────────────────────────────── */
+html.sketch-mode [data-testid="primaryColumn"],
+html.sketch-mode main,
+html.sketch-mode [role="main"],
+html.sketch-mode [data-testid="sidebarColumn"],
+html.sketch-mode header[role="banner"],
+html.sketch-mode nav[aria-label="Primary"],
+html.sketch-mode [data-testid="AppTabBar"] {
+  background-color: #f2ede3 !important;
+}
+
+/* ── Nav bar border ──────────────────────────────────────────────────────── */
+html.sketch-mode nav[aria-label="Primary"],
+html.sketch-mode [data-testid="AppTabBar"] {
+  border-right: 2px dashed #1a1a1a !important;
+}
+
+html.sketch-mode header[role="banner"] {
+  border-bottom: 2px dashed #1a1a1a !important;
+}
+
+html.sketch-mode nav[aria-label="Primary"] a:hover {
+  transform: rotate(-1.5deg) scale(1.04) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* ── Tab bar (For You / Following) ──────────────────────────────────────── */
+html.sketch-mode [role="tablist"] {
+  background-color: #f2ede3 !important;
+  border-bottom: 2px solid #1a1a1a !important;
+}
+
+html.sketch-mode [role="tab"] {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+}
+
+html.sketch-mode [role="tab"][aria-selected="true"] div {
+  background-color: #1a1a1a !important;
+}
+
+/* ── Tweet cards ─────────────────────────────────────────────────────────── */
+html.sketch-mode article[data-testid="tweet"] {
+  background: #faf6ee !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 3px !important;
+  box-shadow: 4px 4px 0 #1a1a1a !important;
+  margin: 8px 4px !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+html.sketch-mode article[data-testid="tweet"]:nth-child(odd) {
+  transform: rotate(-0.15deg) !important;
+}
+
+html.sketch-mode article[data-testid="tweet"]:nth-child(even) {
+  transform: rotate(0.15deg) !important;
+}
+
+html.sketch-mode article[data-testid="tweet"]:hover {
+  transform: rotate(0deg) translateY(-2px) !important;
+  box-shadow: 6px 6px 0 #1a1a1a !important;
+}
+
+/* ── Tweet text ──────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="tweetText"] {
+  font-size: 19px !important;
+  line-height: 1.45 !important;
+  color: #1a1a1a !important;
+}
+
+html.sketch-mode [data-testid="tweetText"] a {
+  text-decoration-style: wavy !important;
+  text-underline-offset: 3px !important;
+}
+
+/* ── Avatars ─────────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid^="UserAvatar"] img {
+  filter: url('#sketch-photo') contrast(1.1) !important;
+  border: 2px solid #1a1a1a !important;
+  box-shadow: 2px 2px 0 #1a1a1a !important;
+}
+
+/* ── Tweet images ────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="tweetPhoto"] img,
+html.sketch-mode [data-testid="card.layoutLarge.media"] img,
+html.sketch-mode [data-testid="card.layoutSmall.media"] img {
+  filter: url('#sketch-photo') contrast(1.08) !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #1a1a1a !important;
+}
+
+/* ── Quoted tweets ───────────────────────────────────────────────────────── */
+html.sketch-mode [role="blockquote"] {
+  border: 2px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  background: #ede8dc !important;
+  box-shadow: 3px 3px 0 #1a1a1a !important;
+}
+
+/* ── Link preview cards ──────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="card.wrapper"] {
+  border: 2px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 #1a1a1a !important;
+  background: #faf6ee !important;
+}
+
+/* ── Action button hover effects ─────────────────────────────────────────── */
+html.sketch-mode [data-testid="reply"]:hover,
+html.sketch-mode [data-testid="retweet"]:hover,
+html.sketch-mode [data-testid="like"]:hover,
+html.sketch-mode [data-testid="bookmark"]:hover {
+  transform: scale(1.15) rotate(-5deg) !important;
+}
+
+/* ── Post button ─────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="tweetButtonInline"],
+html.sketch-mode [data-testid="SideNav_NewTweet_Button"] {
+  border: 2px solid #1a1a1a !important;
+  box-shadow: 3px 3px 0 #1a1a1a !important;
+  border-radius: 24px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+html.sketch-mode [data-testid="tweetButtonInline"]:hover,
+html.sketch-mode [data-testid="SideNav_NewTweet_Button"]:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0 #1a1a1a !important;
+}
+
+/* ── Follow buttons ──────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid$="-follow"] {
+  border: 2px solid #1a1a1a !important;
+  box-shadow: 2px 2px 0 #1a1a1a !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+}
+
+html.sketch-mode [data-testid$="-follow"]:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0 #1a1a1a !important;
+}
+
+/* ── Search bar ──────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="SearchBox_Search_Input"] {
+  background: #faf6ee !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 20px !important;
+  font-size: 17px !important;
+  box-shadow: 2px 2px 0 #1a1a1a !important;
+  color: #1a1a1a !important;
+}
+
+/* ── Sidebar cards ───────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="sidebarColumn"] section {
+  background: #faf6ee !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 #1a1a1a !important;
+  margin-bottom: 14px !important;
+}
+
+html.sketch-mode [data-testid="trend"] {
+  border-bottom: 1px dashed #1a1a1a !important;
+}
+
+/* ── Dropdowns ───────────────────────────────────────────────────────────── */
+html.sketch-mode [role="menu"],
+html.sketch-mode [data-testid="Dropdown"] {
+  background: #faf6ee !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 #1a1a1a !important;
+}
+
+/* ── Modals ──────────────────────────────────────────────────────────────── */
+html.sketch-mode [role="dialog"] {
+  background: #faf6ee !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 6px !important;
+  box-shadow: 6px 6px 0 #1a1a1a !important;
+}
+
+/* ── Compose area ────────────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="tweetTextarea_0"] {
+  font-size: 20px !important;
+  color: #1a1a1a !important;
+}
+
+/* ── Dividers → dashed ───────────────────────────────────────────────────── */
+html.sketch-mode [data-testid="cellInnerDiv"] > div {
+  border-color: #c8c0b0 !important;
+  border-style: dashed !important;
+}
+
+/* ── Remove all blurs ────────────────────────────────────────────────────── */
+html.sketch-mode * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+html.sketch-mode ::-webkit-scrollbar        { width: 8px; }
+html.sketch-mode ::-webkit-scrollbar-track  { background: #f2ede3; }
+html.sketch-mode ::-webkit-scrollbar-thumb  { background: #1a1a1a; border-radius: 0; }
