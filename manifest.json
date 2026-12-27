@@ -1,20 +1,43 @@
 {
   "manifest_version": 3,
   "name": "Twitter Sketch Mode",
-  "version": "1.0",
-  "description": "Transforms your Twitter/X feed into a hand-drawn sketch style",
-  "permissions": ["storage", "tabs"],
-  "host_permissions": ["*://twitter.com/*", "*://x.com/*"],
+  "version": "2.0",
+  "description": "Makes X (Twitter) look hand-drawn",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://twitter.com/*",
+    "*://x.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["*://twitter.com/*", "*://x.com/*"],
-      "css": ["content.css"],
-      "js": ["content.js"],
+      "matches": [
+        "*://twitter.com/*",
+        "*://x.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Sketch Mode"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Caveat.woff2"
+      ],
+      "matches": [
+        "*://twitter.com/*",
+        "*://x.com/*"
+      ]
+    }
+  ]
 }

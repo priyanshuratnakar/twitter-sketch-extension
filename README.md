@@ -1,25 +1,26 @@
-# Twitter Sketch Mode — Chrome Extension
+# sketch mode
 
-Transforms your Twitter/X timeline into a hand-drawn sketch style.
+**makes your x timeline look hand-drawn.** paper background, handwriting, and every post is a slightly crooked index card.
 
-## Install (unpacked)
+![x before and after sketch mode](docs/before-after.jpg)
 
-1. Open Chrome and go to `chrome://extensions`
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked**
-4. Select the `twitter-sketch-extension/` folder
-5. Visit [x.com](https://x.com) — sketch mode is on by default
+## install
 
-Click the extension icon in your toolbar to toggle it on/off.
+1. [download this repo](https://github.com/priyanshuratnakar/twitter-sketch-extension/archive/refs/heads/main.zip) and unzip it
+2. open `chrome://extensions` and turn on **Developer mode** (top right)
+3. click **Load unpacked** and pick the unzipped folder
+4. open [x.com](https://x.com)
 
-## What it changes
+click the extension icon to switch it on or off. works whether x is in light or dark mode.
 
-| Element | Change |
-|---|---|
-| All text | Caveat handwriting font |
-| Page background | Warm cream (#f2ede3) |
-| Tweet cards | Black border + solid drop shadow |
-| Profile photos | Desaturated, contrast-boosted sketch filter |
-| Buttons | Hand-drawn border + offset shadow |
-| Dividers | Dashed lines |
-| Hover effects | Slight rotation and lift |
+## how it works
+
+x paints itself from theme variables, so sketch mode mostly swaps those: paper for black, ink for white, [Caveat](https://github.com/googlefonts/caveat) for Chirp. the rest is borders, shadows and a quarter of a degree of rotation.
+
+no tracking, no network requests. the only permission is storage, to remember if it's on.
+
+## if it breaks
+
+x redesigns itself often. [open an issue](https://github.com/priyanshuratnakar/twitter-sketch-extension/issues) with a screenshot. all the styles live in `content.css`.
+
+<sub>Caveat is licensed under the [SIL Open Font License](fonts/OFL.txt). not affiliated with X.</sub>

@@ -3,16 +3,6 @@
   let isEnabled = true;
   let classObserver = null;
 
-  // ── Font ──────────────────────────────────────────────────────────────────
-  function injectFont() {
-    if (document.getElementById('sketch-font')) return;
-    const link = document.createElement('link');
-    link.id = 'sketch-font';
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap';
-    (document.head || document.documentElement).appendChild(link);
-  }
-
   // ── SVG filters ───────────────────────────────────────────────────────────
   function injectSVGFilters() {
     if (document.getElementById('sketch-svg-filters')) return;
@@ -55,8 +45,6 @@
 
   // ── Boot ──────────────────────────────────────────────────────────────────
   async function init() {
-    injectFont();
-
     const { sketchEnabled = true } = await chrome.storage.sync.get('sketchEnabled');
     isEnabled = sketchEnabled;
     applyClass(isEnabled);
